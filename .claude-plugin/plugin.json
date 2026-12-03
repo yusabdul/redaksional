@@ -1,0 +1,27 @@
+{
+  "name": "redaksional",
+  "version": "1.0.0",
+  "description": "10 Indonesian editorial and academic Agent Skills (SKILL.md) for Claude Code, Cursor, and Gemini CLI to draft, polish, and edit journalism and papers without fabricating facts.",
+  "author": {
+    "name": "Yusuf Abdul Qohhar",
+    "url": "https://yusabdul.com"
+  },
+  "homepage": "https://yusabdul.com",
+  "repository": "https://github.com/yusabdul/redaksional",
+  "license": "MIT",
+  "keywords": [
+    "redaksi",
+    "jurnalistik",
+    "penulisan",
+    "editing",
+    "bahasa-indonesia",
+    "skills",
+    "claude-code",
+    "cursor"
+  ],
+  "skills": [
+    "./berita",
+    "./artikel",
+    "./akademik"
+  ]
+}
