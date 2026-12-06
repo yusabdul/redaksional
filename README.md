@@ -1,6 +1,6 @@
 # Redaksional
 
-10 skill (`SKILL.md`) redaksional berbahasa Indonesia untuk Claude Code, Cursor, Codex, dan agen AI lain. Setiap skill bisa **menulis dari awal**, **memoles**, atau **mengedit**, dan selalu berakhir dengan naskah final, daftar perubahan, serta daftar fakta yang perlu dicek.
+12 skill (`SKILL.md`) redaksional berbahasa Indonesia untuk Claude Code, Cursor, Codex, dan agen AI lain. Setiap skill bisa **menulis dari awal**, **memoles**, atau **mengedit**, dan selalu berakhir dengan naskah final, daftar perubahan, serta daftar fakta yang perlu dicek.
 
 ## Instalasi
 
@@ -88,11 +88,21 @@ Hasilnya selalu tiga bagian: naskah final, daftar perubahan (untuk Poles dan Edi
 | [`abstrak-makalah`](akademik/abstrak-makalah/SKILL.md) | Abstrak Indonesia/Inggris sesuai batas kata, dengan hasil berangka dan kata kunci | *"Buat abstrak 200 kata dari skripsi ini, dua bahasa"* |
 | [`daftar-pustaka`](akademik/daftar-pustaka/SKILL.md) | Daftar pustaka satu gaya dan tabel kecocokan sitasi dengan daftar | *"Rapikan daftar pustaka ini ke APA 7 dan cek sitasinya"* |
 
+### Penyuntingan
+
+| Skill | Hasil | Contoh perintah |
+| --- | --- | --- |
+| [`bahasa-bersih`](penyuntingan/bahasa-bersih/SKILL.md) | Teks yang jernih dan tidak terdengar seperti AI, dengan angka, kutipan, dan tingkat kepastian utuh; ejaan mengacu EYD Edisi V dan KBBI Daring | *"Manusiakan teks ini pakai `bahasa-bersih`, intensitas ketat"* |
+| [`bahasa-teknis`](penyuntingan/bahasa-teknis/SKILL.md) | SOP, manual perakitan, dan spesifikasi perabot dengan satu tindakan per langkah dan peringatan di depan | *"Tulis SOP pengamplasan dari catatan ini pakai `bahasa-teknis`"* |
+
+Kedua skill menyertakan `scripts/cek_gaya.py` (Python 3, tanpa dependensi) untuk memeriksa pola, panjang kalimat, dan, lewat `--compare ASLI HASIL`, angka, kode, URL, kutipan, serta kata ragu yang hilang.
+
 ## Alur kerja
 
 1. **Berita cepat lalu laporan mendalam.** `berita-bencana` untuk pembaruan harian → `storytelling-majalah` untuk liputan kemanusiaan setelah masa tanggap darurat.
 2. **Kasus hukum yang jadi isu politik.** `berita-kriminal` untuk perkaranya → `berita-politik` untuk tanggapan lembaga → `opini` untuk kolom analisis.
-3. **Makalah siap kirim.** `abstrak-makalah` → `daftar-pustaka` (mode Edit untuk mencocokkan sitasi).
+3. **Makalah siap kirim.** `abstrak-makalah` → `daftar-pustaka` (mode Edit untuk mencocokkan sitasi) → `bahasa-bersih` untuk sapuan akhir.
+4. **Dokumen pabrik.** `bahasa-teknis` untuk SOP dan manual → `bahasa-bersih` hanya untuk bagian uraian, bukan langkah prosedur.
 
 ## Struktur repo
 
@@ -100,12 +110,13 @@ Hasilnya selalu tiga bagian: naskah final, daftar perubahan (untuk Poles dan Edi
 .claude-plugin/plugin.json   manifest plugin Claude Code
 .cursor-plugin/plugin.json   manifest plugin Cursor
 gemini-extension.json        manifest ekstensi Gemini CLI
-berita/ artikel/ akademik/   folder kategori
+berita/ artikel/ akademik/ penyuntingan/   folder kategori
   <nama-skill>/
     SKILL.md                 frontmatter + instruksi
 templates/SKILL.md           titik awal skill baru
 scripts/validate-skills.mjs  pemeriksa frontmatter dan manifest (jalan di CI)
 scripts/build-claude-zips.sh pembuat arsip ZIP per skill untuk Claude.ai
+evals/                       kasus uji untuk skill penyuntingan
 assets/                      gambar README
 ```
 

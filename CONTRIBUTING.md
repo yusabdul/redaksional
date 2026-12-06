@@ -1,6 +1,6 @@
 # Menambah skill
 
-1. Pilih folder kategori: `berita/`, `artikel/`, atau `akademik/`. Kategori baru juga harus ditambahkan ke array `skills` di `.claude-plugin/plugin.json` dan `.cursor-plugin/plugin.json`.
+1. Pilih folder kategori: `berita/`, `artikel/`, `akademik/`, atau `penyuntingan/`. Kategori baru juga harus ditambahkan ke array `skills` di `.claude-plugin/plugin.json` dan `.cursor-plugin/plugin.json`.
 2. Salin `templates/SKILL.md` ke `<kategori>/<nama-skill>/SKILL.md`.
 3. Isi `name` sama persis dengan nama folder (huruf kecil, tanda hubung, maksimal 64 karakter), lalu perbarui `metadata.source` ke URL repositori.
 4. Tulis `description` maksimal 200 karakter (batas Claude.ai): apa hasilnya, lalu "Use when ..." dengan kata kunci yang benar-benar diketik pengguna. Agen memilih skill hanya dari kalimat ini.
