@@ -1,6 +1,8 @@
+![Redaksional: skill menulis dan menyunting bahasa Indonesia untuk agen AI. Berita 5, Artikel 3, Akademik 2, Penyuntingan 2.](assets/thumbnail.png)
+
 # Redaksional
 
-12 skill (`SKILL.md`) redaksional berbahasa Indonesia untuk Claude Code, Cursor, Codex, dan agen AI lain. Setiap skill bisa **menulis dari awal**, **memoles**, atau **mengedit**, dan selalu berakhir dengan naskah final, daftar perubahan, serta daftar fakta yang perlu dicek.
+12 skill (`SKILL.md`) redaksional berbahasa Indonesia untuk agen AI seperti Claude Code, Codex, Grok Build (dulu Cursor), dan Antigravity. Setiap skill bisa **menulis dari awal**, **memoles**, atau **mengedit**, dan selalu berakhir dengan naskah final, daftar perubahan, serta daftar fakta yang perlu dicek.
 
 ## Instalasi
 
@@ -19,21 +21,25 @@ Setiap skill adalah satu folder berisi `SKILL.md` sesuai [spesifikasi Agent Skil
 
 Secara bawaan skill dipasang ke folder proyek saat ini. Tambahkan `-g` agar tersedia di semua proyek.
 
-| Lingkungan | Lokasi `SKILL.md` | Instalasi |
-| --- | --- | --- |
-| Claude Code | `.claude/skills/` atau `~/.claude/skills/` | `npx skills add yusabdul/redaksional -a claude-code -g` |
-| Cursor | `.cursor/skills/` atau `.agents/skills/` | `npx skills add yusabdul/redaksional -a cursor -g` |
-| Codex, OpenCode, Windsurf, Cline | `.agents/skills/` | `npx skills add yusabdul/redaksional -g` |
-| Claude.ai (web, desktop, mobile) | Customize > Skills | Unggah ZIP per skill (lihat di bawah) |
-| ChatGPT, Gemini, Perplexity | Tempel isi Markdown | Salin isi `SKILL.md` ke awal percakapan |
+### Agen AI
 
-### Repo privat
+| Agen | Folder proyek | Folder global (`-g`) | Instalasi global |
+| --- | --- | --- | --- |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` | `npx skills add yusabdul/redaksional -a claude-code -g` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` | `npx skills add yusabdul/redaksional -a codex -g` |
+| Grok Build (dulu Cursor) | `.agents/skills/` | `~/.agents/skills/` | `npx skills add yusabdul/redaksional -a grok -g` |
+| Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` | `npx skills add yusabdul/redaksional -a antigravity -g` |
+| OpenCode | `.agents/skills/` | `~/.agents/skills/` | `npx skills add yusabdul/redaksional -a opencode -g` |
 
-Perintahnya sama. CLI memakai kredensial git yang sudah ada di komputer Anda (GitHub CLI, credential helper, atau SSH). Orang lain hanya bisa memasang jika punya akses ke repo ini.
+Agen lain yang membaca `.agents/skills/` juga bisa memakai skill ini. Jalankan `npx skills add yusabdul/redaksional` dan pilih agennya.
 
-```bash
-npx skills add git@github.com:yusabdul/redaksional.git
-```
+### Aplikasi chat
+
+| Aplikasi | Cara |
+| --- | --- |
+| Claude (web, desktop, mobile) | Unggah ZIP per skill di Customize > Skills (lihat di bawah) |
+| ChatGPT Business, Enterprise, Healthcare, Edu | Unggah skill di Plugins > Skills, jika diizinkan admin workspace |
+| Aplikasi lain tanpa fitur skill | Salin isi `SKILL.md` ke awal percakapan. File di `references/` dan `scripts/` tidak ikut terbaca |
 
 ### Claude.ai
 
@@ -108,7 +114,7 @@ Kedua skill menyertakan `scripts/cek_gaya.py` (Python 3, tanpa dependensi) untuk
 
 ```
 .claude-plugin/plugin.json   manifest plugin Claude Code
-.cursor-plugin/plugin.json   manifest plugin Cursor
+.cursor-plugin/plugin.json   manifest plugin Grok Build (dulu Cursor)
 gemini-extension.json        manifest ekstensi Gemini CLI
 berita/ artikel/ akademik/ penyuntingan/   folder kategori
   <nama-skill>/

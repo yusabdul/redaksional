@@ -1,7 +1,7 @@
 {
   "name": "redaksional",
   "version": "1.1.0",
-  "description": "12 Indonesian editorial and academic Agent Skills (SKILL.md) for Claude Code, Cursor, and Gemini CLI to draft, polish, and edit journalism and papers without fabricating facts.",
+  "description": "12 Indonesian editorial and academic Agent Skills (SKILL.md) for Claude Code, Codex, Grok Build, and Antigravity to draft, polish, and edit journalism and papers without fabricating facts.",
   "author": {
     "name": "Yusuf Abdul Qohhar",
     "url": "https://yusabdul.com"
@@ -17,7 +17,9 @@
     "bahasa-indonesia",
     "skills",
     "claude-code",
-    "cursor"
+    "codex",
+    "grok-build",
+    "antigravity"
   ],
   "skills": [
     "./berita",

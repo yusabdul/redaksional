@@ -5,6 +5,7 @@ metadata:
   version: 1.0.0
   author: yusabdul
   source: https://github.com/yusabdul/redaksional
+  internal: true
 ---
 
 # Judul skill
